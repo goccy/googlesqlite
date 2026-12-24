@@ -27,6 +27,9 @@ func BindArrayToString(args ...value.Value) (value.Value, error) {
 	if len(args) < 2 {
 		return nil, fmt.Errorf("ARRAY_TO_STRING: invalid number of arguments: got %d, want at least 2", len(args))
 	}
+	if args[0] == nil {
+		return nil, nil
+	}
 	arr, err := args[0].ToArray()
 	if err != nil {
 		return nil, err

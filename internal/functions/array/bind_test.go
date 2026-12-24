@@ -497,3 +497,27 @@ func TestArrayConcatNumeric(t *testing.T) {
 		t.Errorf("cell 2 = %v; want %v", cells[2], three)
 	}
 }
+
+// ------------------------------------------------------------------
+// NULL array argument
+// ------------------------------------------------------------------
+
+func TestArrayToStringNullArray(t *testing.T) {
+	t.Parallel()
+
+	got, err := arrayfn.BindArrayToString(nil, value.StringValue(","))
+	if err != nil {
+		t.Fatalf("BindArrayToString(NULL, ','): %v", err)
+	}
+	if got != nil {
+		t.Errorf("got = %v; want NULL", got)
+	}
+
+	got, err = arrayfn.BindArrayToString(nil, value.StringValue(","), value.StringValue("MISSING"))
+	if err != nil {
+		t.Fatalf("BindArrayToString(NULL, ',', 'MISSING'): %v", err)
+	}
+	if got != nil {
+		t.Errorf("got = %v; want NULL", got)
+	}
+}
